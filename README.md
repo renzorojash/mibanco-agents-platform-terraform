@@ -20,7 +20,16 @@ Repositorio Terraform independiente y autocontenido para desplegar el **Backend*
 
 ## Antes de desplegar en una nueva cuenta AWS
 
-1. **Actualizar `deployments/single-account/account.json`:**
+1. **Crear el bucket S3 y clave KMS de estado (una sola vez):**
+   * Edita `bootstrap/aws-state/single-account.tfvars` con el `bucket_name` deseado (ej. `mibanco-agents-tfstate-dev-<tu-account-id>`).
+   * Ejecuta:
+     ```bash
+     cd bootstrap/aws-state
+     terraform init
+     terraform apply -var-file=single-account.tfvars
+     ```
+   * Copia los outputs (`bucket_name` y `kms_key_arn`).
+2. **Actualizar `deployments/single-account/account.json`:**
    * `account_id`, `region`, `availability_zones`, `environment`, `owner`, `cost_tag`.
    * *(Opcional)* `permissions_boundary_arn` si la cuenta usa boundary.
    * *(Opcional)* `backend_source_location`, `frontend_source_location`, `codestar_connection_arn` y `backend_api_url` si conectas AWS CodeBuild directamente a tu repositorio fuente.
