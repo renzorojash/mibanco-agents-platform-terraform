@@ -1,0 +1,5 @@
+region                   = "us-east-2"
+ambiente                 = "dev"
+owner        = "RRojas"
+costo        = "mibanco"
+project_name = "mibanco-agentic-platform"

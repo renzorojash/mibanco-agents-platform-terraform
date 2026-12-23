@@ -1,0 +1,7 @@
+bucket              = "mibanco-ia-tfstate-dev-594207707372"
+key                 = "single-account/backend/terraform.tfstate"
+region              = "us-east-2"
+kms_key_id          = "arn:aws:kms:us-east-2:594207707372:key/0e834e6f-addd-4eeb-8a28-ebc3cfdd8995"
+encrypt             = true
+use_lockfile        = true
+allowed_account_ids = ["594207707372"]

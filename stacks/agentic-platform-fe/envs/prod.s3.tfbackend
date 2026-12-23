@@ -1,0 +1,5 @@
+bucket       = "mibanco-plataforma-ia-tfstate-prod"
+key          = "agentic-platform-fe/terraform.tfstate"
+region       = "<región D2>"
+encrypt      = true
+use_lockfile = true

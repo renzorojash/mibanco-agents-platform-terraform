@@ -1,0 +1,15 @@
+.terraform/
+*.tfplan
+tfplan
+*.pem
+github-config.env
+*.tfstate
+*.tfstate.*
+crash.log
+docs/node_modules/
+modules/*/build/
+.DS_Store
+__pycache__/
+*.py[cod]
+# Backend local de la instalación en una cuenta; se genera durante el bootstrap.
+bootstrap/aws-state/backend.local.tf

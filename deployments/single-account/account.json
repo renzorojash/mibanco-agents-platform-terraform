@@ -1,0 +1,13 @@
+{
+  "account_id": "594207707372",
+  "region": "us-east-2",
+  "availability_zones": [
+    "us-east-2a",
+    "us-east-2b"
+  ],
+  "environment": "dev",
+  "owner": "RRojas",
+  "cost_tag": "mibanco",
+  "state_bucket": "mibanco-ia-tfstate-dev-594207707372",
+  "state_kms_key_arn": "arn:aws:kms:us-east-2:594207707372:key/0e834e6f-addd-4eeb-8a28-ebc3cfdd8995"
+}

@@ -1,0 +1,9 @@
+# Metadatos del stack. Lo leen scripts/lib-stacks.sh, los workflows y tests/check-structure.sh.
+cloud: aws
+order: 83
+runner: github
+singleton: true
+envs:
+  prod:
+    account: sharedai
+    subscription: ""
