@@ -58,8 +58,8 @@ mock_provider "aws" {
 
   mock_resource "aws_ecr_repository" {
     defaults = {
-      arn            = "arn:aws:ecr:us-east-2:111122223333:repository/mibanco-agentic-platform-be-prod"
-      repository_url = "111122223333.dkr.ecr.us-east-2.amazonaws.com/mibanco-agentic-platform-be-prod"
+      arn            = "arn:aws:ecr:us-east-2:111122223333:repository/ia-platform-portal-be-prod"
+      repository_url = "111122223333.dkr.ecr.us-east-2.amazonaws.com/ia-platform-portal-be-prod"
     }
   }
 
@@ -92,13 +92,13 @@ mock_provider "aws" {
 
   mock_resource "aws_ecs_service" {
     defaults = {
-      id = "arn:aws:ecs:us-east-2:111122223333:service/mibanco-agentic-platform-be-cluster-prod/mibanco-agentic-platform-be-svc-prod"
+      id = "arn:aws:ecs:us-east-2:111122223333:service/ia-platform-portal-be-cluster-prod/ia-platform-portal-be-svc-prod"
     }
   }
 
   mock_resource "aws_dynamodb_table" {
     defaults = {
-      arn = "arn:aws:dynamodb:us-east-2:111122223333:table/mibanco-agentic-platform-metrics-prod"
+      arn = "arn:aws:dynamodb:us-east-2:111122223333:table/ia-platform-portal-metrics-prod"
     }
   }
 }
@@ -114,7 +114,7 @@ run "stack_backend_prod" {
     region                   = "us-east-2"
     ambiente                 = "prod"
     owner                    = "platform-ia"
-    project_name             = "mibanco-agentic-platform"
+    project_name             = "ia-platform-portal"
     vpc_id                   = "vpc-0123456789abcdef0"
     private_subnet_ids       = ["subnet-11111111", "subnet-22222222"]
     permissions_boundary_arn = "arn:aws:iam::111122223333:policy/pb-carga-trabajo"

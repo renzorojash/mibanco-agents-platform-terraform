@@ -1,4 +1,4 @@
-bucket              = "mibanco-agents-tfstate-dev-366806316558"
+bucket              = "ia-platform-portal-tfstate-dev-366806316558"
 key                 = "single-account/backend/terraform.tfstate"
 region              = "us-east-2"
 kms_key_id          = "<arn-kms-state-nueva-cuenta>"

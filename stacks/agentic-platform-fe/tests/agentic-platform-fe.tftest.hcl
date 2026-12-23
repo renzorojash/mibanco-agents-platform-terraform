@@ -20,8 +20,8 @@ mock_provider "aws" {
 
   mock_resource "aws_s3_bucket" {
     defaults = {
-      arn                         = "arn:aws:s3:::mibanco-agentic-platform-fe-prod-111122223333"
-      bucket_regional_domain_name = "mibanco-agentic-platform-fe-prod-111122223333.s3.us-east-2.amazonaws.com"
+      arn                         = "arn:aws:s3:::ia-platform-portal-fe-prod-111122223333"
+      bucket_regional_domain_name = "ia-platform-portal-fe-prod-111122223333.s3.us-east-2.amazonaws.com"
     }
   }
 
@@ -45,7 +45,7 @@ run "stack_frontend_prod" {
     region                   = "us-east-2"
     ambiente                 = "prod"
     owner                    = "platform-ia"
-    project_name             = "mibanco-agentic-platform"
+    project_name             = "ia-platform-portal"
     permissions_boundary_arn = "arn:aws:iam::111122223333:policy/pb-carga-trabajo"
   }
 

@@ -20,8 +20,8 @@ mock_provider "aws" {
 
   mock_resource "aws_s3_bucket" {
     defaults = {
-      arn                         = "arn:aws:s3:::mibanco-agentic-platform-fe-dev-111122223333"
-      bucket_regional_domain_name = "mibanco-agentic-platform-fe-dev-111122223333.s3.us-east-2.amazonaws.com"
+      arn                         = "arn:aws:s3:::ia-platform-portal-fe-dev-111122223333"
+      bucket_regional_domain_name = "ia-platform-portal-fe-dev-111122223333.s3.us-east-2.amazonaws.com"
     }
   }
 
@@ -38,12 +38,12 @@ run "base_sin_oidc_ni_dominio" {
   command = plan
 
   variables {
-    project_name = "mibanco-agentic-platform"
+    project_name = "ia-platform-portal"
     ambiente     = "dev"
   }
 
   assert {
-    condition     = aws_s3_bucket.frontend.bucket == "mibanco-agentic-platform-fe-dev-111122223333"
+    condition     = aws_s3_bucket.frontend.bucket == "ia-platform-portal-fe-dev-111122223333"
     error_message = "El nombre del bucket S3 debe seguir el formato <project_name>-fe-<ambiente>-<account_id>."
   }
 
@@ -68,7 +68,7 @@ run "base_sin_oidc_ni_dominio" {
   }
 
   assert {
-    condition     = length(aws_codebuild_project.frontend) == 1 && aws_codebuild_project.frontend[0].name == "mibanco-agentic-platform-fe-deploy-dev"
+    condition     = length(aws_codebuild_project.frontend) == 1 && aws_codebuild_project.frontend[0].name == "ia-platform-portal-fe-deploy-dev"
     error_message = "Debe crearse el proyecto CodeBuild del frontend por defecto."
   }
 }
@@ -77,7 +77,7 @@ run "con_codebuild_y_permissions_boundary" {
   command = plan
 
   variables {
-    project_name             = "mibanco-agentic-platform"
+    project_name             = "ia-platform-portal"
     ambiente                 = "dev"
     permissions_boundary_arn = "arn:aws:iam::111122223333:policy/pb-carga-trabajo"
   }

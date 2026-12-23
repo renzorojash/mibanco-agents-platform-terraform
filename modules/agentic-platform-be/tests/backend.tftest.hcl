@@ -58,8 +58,8 @@ mock_provider "aws" {
 
   mock_resource "aws_ecr_repository" {
     defaults = {
-      arn            = "arn:aws:ecr:us-east-2:111122223333:repository/mibanco-agentic-platform-be-dev"
-      repository_url = "111122223333.dkr.ecr.us-east-2.amazonaws.com/mibanco-agentic-platform-be-dev"
+      arn            = "arn:aws:ecr:us-east-2:111122223333:repository/ia-platform-portal-be-dev"
+      repository_url = "111122223333.dkr.ecr.us-east-2.amazonaws.com/ia-platform-portal-be-dev"
     }
   }
 
@@ -92,13 +92,13 @@ mock_provider "aws" {
 
   mock_resource "aws_ecs_service" {
     defaults = {
-      id = "arn:aws:ecs:us-east-2:111122223333:service/mibanco-agentic-platform-be-cluster-dev/mibanco-agentic-platform-be-svc-dev"
+      id = "arn:aws:ecs:us-east-2:111122223333:service/ia-platform-portal-be-cluster-dev/ia-platform-portal-be-svc-dev"
     }
   }
 
   mock_resource "aws_dynamodb_table" {
     defaults = {
-      arn = "arn:aws:dynamodb:us-east-2:111122223333:table/mibanco-agentic-platform-metrics-dev"
+      arn = "arn:aws:dynamodb:us-east-2:111122223333:table/ia-platform-portal-metrics-dev"
     }
   }
 }
@@ -107,7 +107,7 @@ run "base_vpc_origin_alb_ecs" {
   command = plan
 
   variables {
-    project_name                    = "mibanco-agentic-platform"
+    project_name                    = "ia-platform-portal"
     ambiente                        = "dev"
     vpc_id                          = "vpc-0123456789abcdef0"
     private_subnet_ids              = ["subnet-11111111", "subnet-22222222"]
@@ -138,12 +138,12 @@ run "base_vpc_origin_alb_ecs" {
   }
 
   assert {
-    condition     = length(aws_codebuild_project.backend) == 1 && aws_codebuild_project.backend[0].name == "mibanco-agentic-platform-be-deploy-dev"
+    condition     = length(aws_codebuild_project.backend) == 1 && aws_codebuild_project.backend[0].name == "ia-platform-portal-be-deploy-dev"
     error_message = "Debe crearse el proyecto CodeBuild del backend por defecto."
   }
 
   assert {
-    condition     = aws_dynamodb_table.metrics[0].name == "mibanco-agentic-platform-metrics-dev" && aws_dynamodb_table.metrics[0].billing_mode == "PAY_PER_REQUEST"
+    condition     = aws_dynamodb_table.metrics[0].name == "ia-platform-portal-metrics-dev" && aws_dynamodb_table.metrics[0].billing_mode == "PAY_PER_REQUEST"
     error_message = "La tabla DynamoDB debe crearse con el nombre esperado y modo PAY_PER_REQUEST."
   }
 
@@ -158,7 +158,7 @@ run "base_vpc_origin_alb_ecs" {
   }
 
   assert {
-    condition     = length(aws_iam_role_policy.ecs_task_dynamodb) == 1 && local.base_env_vars["DYNAMODB_TABLE_NAME"] == "mibanco-agentic-platform-metrics-dev"
+    condition     = length(aws_iam_role_policy.ecs_task_dynamodb) == 1 && local.base_env_vars["DYNAMODB_TABLE_NAME"] == "ia-platform-portal-metrics-dev"
     error_message = "El Task Role de ECS debe incluir política CRUD de DynamoDB y la Task Definition debe inyectar DYNAMODB_TABLE_NAME."
   }
 
@@ -177,7 +177,7 @@ run "con_codebuild_y_permissions_boundary" {
   command = plan
 
   variables {
-    project_name             = "mibanco-agentic-platform"
+    project_name             = "ia-platform-portal"
     ambiente                 = "dev"
     vpc_id                   = "vpc-0123456789abcdef0"
     private_subnet_ids       = ["subnet-11111111", "subnet-22222222"]
@@ -195,7 +195,7 @@ run "con_codebuild_y_permissions_boundary" {
   }
 
   assert {
-    condition     = aws_codebuild_project.backend[0].name == "mibanco-agentic-platform-be-deploy-dev" && aws_codebuild_project.backend[0].environment[0].privileged_mode == true
+    condition     = aws_codebuild_project.backend[0].name == "ia-platform-portal-be-deploy-dev" && aws_codebuild_project.backend[0].environment[0].privileged_mode == true
     error_message = "Debe crearse el proyecto CodeBuild del backend con privileged_mode habilitado para Docker."
   }
 }
@@ -204,7 +204,7 @@ run "con_origin_verify_y_secrets" {
   command = plan
 
   variables {
-    project_name               = "mibanco-agentic-platform"
+    project_name               = "ia-platform-portal"
     ambiente                   = "prod"
     vpc_id                     = "vpc-0123456789abcdef0"
     private_subnet_ids         = ["subnet-11111111", "subnet-22222222"]
@@ -227,12 +227,12 @@ run "con_origin_verify_y_secrets" {
   }
 
   assert {
-    condition     = aws_dynamodb_table.agents[0].name == "mibanco-agentic-platform-agents-prod" && aws_dynamodb_table.agents[0].hash_key == "id" && aws_dynamodb_table.agents[0].deletion_protection_enabled == false
+    condition     = aws_dynamodb_table.agents[0].name == "ia-platform-portal-agents-prod" && aws_dynamodb_table.agents[0].hash_key == "id" && aws_dynamodb_table.agents[0].deletion_protection_enabled == false
     error_message = "Debe crearse la tabla DynamoDB de agentes registrados con hash_key 'id'."
   }
 
   assert {
-    condition     = local.base_env_vars["DYNAMODB_AGENTS_TABLE_NAME"] == "mibanco-agentic-platform-agents-prod" && aws_iam_role_policy.ecs_task_agents_dynamodb[0].name == "mibanco-agentic-platform-be-ecs-task-agents-dynamodb-prod"
+    condition     = local.base_env_vars["DYNAMODB_AGENTS_TABLE_NAME"] == "ia-platform-portal-agents-prod" && aws_iam_role_policy.ecs_task_agents_dynamodb[0].name == "ia-platform-portal-be-ecs-task-agents-dynamodb-prod"
     error_message = "La configuración de ECS debe incluir DYNAMODB_AGENTS_TABLE_NAME y la política IAM para la tabla de agentes."
   }
 }

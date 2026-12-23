@@ -1,5 +1,5 @@
 variable "project_name" {
-  description = "Prefijo base del proyecto para nombrar recursos (ej. mibanco-agentic-platform)."
+  description = "Prefijo base del proyecto para nombrar recursos (ej. ia-platform-portal)."
   type        = string
 }
 

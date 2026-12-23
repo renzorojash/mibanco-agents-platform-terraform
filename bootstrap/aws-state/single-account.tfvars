@@ -2,4 +2,4 @@
 region      = "us-east-2"
 ambiente    = "dev"
 owner       = "RRojas"
-bucket_name = "mibanco-agents-tfstate-dev-366806316558"
+bucket_name = "ia-platform-portal-tfstate-dev-366806316558"

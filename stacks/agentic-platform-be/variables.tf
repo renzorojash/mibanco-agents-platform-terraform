@@ -16,7 +16,7 @@ variable "owner" {
 variable "project_name" {
   description = "Prefijo base para nombrar recursos del backend."
   type        = string
-  default     = "mibanco-agentic-platform"
+  default     = "ia-platform-portal"
 }
 
 variable "vpc_id" {

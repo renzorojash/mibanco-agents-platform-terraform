@@ -1,4 +1,4 @@
 region       = "<por definir>"
 ambiente     = "qa"
 owner        = "<por definir>"
-project_name = "mibanco-agentic-platform"
+project_name = "ia-platform-portal"

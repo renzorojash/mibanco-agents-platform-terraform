@@ -1,6 +1,6 @@
 region             = "<por definir>"
 ambiente           = "qa"
 owner              = "<por definir>"
-project_name       = "mibanco-agentic-platform"
+project_name       = "ia-platform-portal"
 vpc_id             = "<id-vpc-sharedai>"
 private_subnet_ids = ["<id-subred-privada-1>", "<id-subred-privada-2>"]

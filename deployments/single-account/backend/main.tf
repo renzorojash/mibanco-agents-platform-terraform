@@ -1,4 +1,4 @@
-# Despliegue independiente y autocontenido del backend Java Spring Boot (mibanco-agentic-platform-be).
+# Despliegue independiente y autocontenido del backend Java Spring Boot (ia-platform-portal-be).
 # Lee cuenta, región y etiquetas desde ../account.json y utiliza la VPC propia creada en network.tf.
 
 locals {
@@ -18,7 +18,7 @@ module "backend" {
   region                                      = local.account.region
   ambiente                                    = local.account.environment
   owner                                       = local.account.owner
-  project_name                                = "mibanco-agentic-platform"
+  project_name                                = "ia-platform-portal"
   vpc_id                                      = aws_vpc.backend.id
   private_subnet_ids                          = aws_subnet.be_app[*].id
   spring_profiles_active                      = local.account.environment

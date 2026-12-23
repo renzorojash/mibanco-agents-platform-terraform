@@ -1,4 +1,4 @@
-# Despliegue independiente del frontend estático (mibanco-agentic-platform-fe).
+# Despliegue independiente del frontend estático (ia-platform-portal-fe).
 # Lee cuenta, región y etiquetas desde ../account.json y delega la creación de recursos al stack agentic-platform-fe.
 
 locals {
@@ -17,7 +17,7 @@ module "frontend" {
   region                    = local.account.region
   ambiente                  = local.account.environment
   owner                     = local.account.owner
-  project_name              = "mibanco-agentic-platform"
+  project_name              = "ia-platform-portal"
   enable_codebuild          = true
   codebuild_source_location = try(local.account.frontend_source_location, "")
   codestar_connection_arn   = try(local.account.codestar_connection_arn, "")
