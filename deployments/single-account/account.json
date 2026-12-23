@@ -8,5 +8,5 @@
   "environment": "dev",
   "owner": "RRojas",
   "state_bucket": "ia-platform-portal-tfstate-dev-366806316558",
-  "state_kms_key_arn": "<arn-kms-state-nueva-cuenta>"
+  "state_kms_key_arn": "arn:aws:kms:us-east-2:366806316558:key/14a95106-85ea-4360-bf6c-7395af8c96b4"
 }
