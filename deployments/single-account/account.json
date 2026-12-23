@@ -1,5 +1,5 @@
 {
-  "account_id": "<tu-account-id>",
+  "account_id": "366806316558",
   "region": "us-east-2",
   "availability_zones": [
     "us-east-2a",
@@ -7,6 +7,6 @@
   ],
   "environment": "dev",
   "owner": "RRojas",
-  "state_bucket": "mibanco-agents-tfstate-dev-<tu-account-id>",
+  "state_bucket": "mibanco-agents-tfstate-dev-366806316558",
   "state_kms_key_arn": "<arn-kms-state-nueva-cuenta>"
 }
