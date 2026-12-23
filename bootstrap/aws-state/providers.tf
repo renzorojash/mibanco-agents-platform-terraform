@@ -7,7 +7,6 @@ provider "aws" {
       plataforma = "ia"
       ambiente   = var.ambiente
       owner      = var.owner
-      costo      = var.costo
     }
   }
 }

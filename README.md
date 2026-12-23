@@ -30,7 +30,7 @@ Repositorio Terraform independiente y autocontenido para desplegar el **Backend*
      ```
    * Copia los outputs (`bucket_name` y `kms_key_arn`).
 2. **Actualizar `deployments/single-account/account.json`:**
-   * `account_id`, `region`, `availability_zones`, `environment`, `owner`, `cost_tag`.
+   * `account_id`, `region`, `availability_zones`, `environment`, `owner`.
    * *(Opcional)* `permissions_boundary_arn` si la cuenta usa boundary.
    * *(Opcional)* `backend_source_location`, `frontend_source_location`, `codestar_connection_arn` y `backend_api_url` si conectas AWS CodeBuild directamente a tu repositorio fuente.
    * *(Opcional)* `additional_dynamodb_table_arns` (por ejemplo `["arn:aws:dynamodb:us-east-2:<CUENTA>:table/*"]`) para dar acceso al backend a cualquier tabla DynamoDB de la cuenta.

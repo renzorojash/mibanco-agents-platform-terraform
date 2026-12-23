@@ -14,11 +14,6 @@ variable "owner" {
   type        = string
 }
 
-variable "costo" {
-  description = "Centro de costo; se usa en la etiqueta `costo`."
-  type        = string
-}
-
 variable "bucket_name" {
   description = "Nombre del bucket S3 de estado de Terraform."
   type        = string

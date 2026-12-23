@@ -13,11 +13,6 @@ variable "owner" {
   type        = string
 }
 
-variable "costo" {
-  description = "Centro de costo; se usa en la etiqueta `costo`."
-  type        = string
-}
-
 variable "project_name" {
   description = "Prefijo base para nombrar recursos del frontend."
   type        = string

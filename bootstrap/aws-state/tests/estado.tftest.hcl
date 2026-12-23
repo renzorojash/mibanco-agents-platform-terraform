@@ -3,7 +3,6 @@ mock_provider "aws" {}
 variables {
   region = "<región D2>"
   owner  = "plataforma"
-  costo  = "cc-001"
 }
 
 run "bucket_seguro" {

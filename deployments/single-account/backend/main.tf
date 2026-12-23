@@ -7,7 +7,6 @@ locals {
     plataforma = "ia"
     ambiente   = local.account.environment
     owner      = local.account.owner
-    costo      = local.account.cost_tag
   }
   boundary        = try(local.account.permissions_boundary_arn, "")
   allowed_origins = try(local.account.allowed_origins, "https://*.cloudfront.net,http://localhost:*")
@@ -19,7 +18,6 @@ module "backend" {
   region                                      = local.account.region
   ambiente                                    = local.account.environment
   owner                                       = local.account.owner
-  costo                                       = local.account.cost_tag
   project_name                                = "mibanco-agentic-platform"
   vpc_id                                      = aws_vpc.backend.id
   private_subnet_ids                          = aws_subnet.be_app[*].id

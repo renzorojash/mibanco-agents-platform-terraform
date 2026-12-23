@@ -7,7 +7,6 @@ locals {
     plataforma = "ia"
     ambiente   = local.account.environment
     owner      = local.account.owner
-    costo      = local.account.cost_tag
   }
   boundary = try(local.account.permissions_boundary_arn, "")
 }
@@ -18,7 +17,6 @@ module "frontend" {
   region                    = local.account.region
   ambiente                  = local.account.environment
   owner                     = local.account.owner
-  costo                     = local.account.cost_tag
   project_name              = "mibanco-agentic-platform"
   enable_codebuild          = true
   codebuild_source_location = try(local.account.frontend_source_location, "")

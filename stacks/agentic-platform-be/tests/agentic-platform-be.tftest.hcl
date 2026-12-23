@@ -114,7 +114,6 @@ run "stack_backend_prod" {
     region                   = "us-east-2"
     ambiente                 = "prod"
     owner                    = "platform-ia"
-    costo                    = "mibanco"
     project_name             = "mibanco-agentic-platform"
     vpc_id                   = "vpc-0123456789abcdef0"
     private_subnet_ids       = ["subnet-11111111", "subnet-22222222"]

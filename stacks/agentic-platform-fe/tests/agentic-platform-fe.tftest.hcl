@@ -45,7 +45,6 @@ run "stack_frontend_prod" {
     region                   = "us-east-2"
     ambiente                 = "prod"
     owner                    = "platform-ia"
-    costo                    = "mibanco"
     project_name             = "mibanco-agentic-platform"
     permissions_boundary_arn = "arn:aws:iam::111122223333:policy/pb-carga-trabajo"
   }

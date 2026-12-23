@@ -1,5 +1,4 @@
 region       = "<por definir>"
 ambiente     = "prod"
 owner        = "<por definir>"
-costo        = "<por definir>"
 project_name = "mibanco-agentic-platform"
